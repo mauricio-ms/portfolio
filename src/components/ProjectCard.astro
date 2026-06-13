@@ -1,0 +1,94 @@
+---
+import { withBase } from "@/config/site";
+import type { Project } from "@/data/projects";
+
+interface Props {
+  project: Project;
+  index?: number;
+}
+
+const { project, index } = Astro.props;
+const num = index !== undefined ? String(index + 1).padStart(2, "0") : undefined;
+---
+
+<a class="project-card panel" href={withBase(`/projects/${project.slug}`)}>
+  <div class="pc-top">
+    {num && <span class="pc-index">{num}</span>}
+    <ul class="chip-list pc-tags">
+      {project.tags.map((tag) => <li class="chip">{tag}</li>)}
+    </ul>
+  </div>
+  <h3 class="pc-title">{project.title}</h3>
+  <p class="pc-tagline muted">{project.tagline}</p>
+  <ul class="chip-list pc-stack">
+    {project.stack.slice(0, 5).map((tech) => <li class="chip">{tech}</li>)}
+  </ul>
+  <span class="pc-cta mono">view case study →</span>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 160ms ease, border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4),
+      0 0 36px rgba(43, 214, 106, 0.08);
+  }
+
+  .pc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .pc-index {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--green-dim);
+  }
+
+  .pc-tags {
+    justify-content: flex-end;
+  }
+
+  .pc-tags .chip {
+    color: var(--green-bright);
+    background: rgba(43, 214, 106, 0.1);
+  }
+
+  .pc-title {
+    margin: 0;
+  }
+
+  .pc-tagline {
+    margin: 0;
+    font-size: 0.96rem;
+    flex-grow: 1;
+  }
+
+  .pc-stack {
+    margin-top: 4px;
+  }
+
+  .pc-cta {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: var(--green-bright);
+  }
+
+  .project-card:hover .pc-cta {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  id?: string;
+}
+
+const { eyebrow, title, text, id } = Astro.props;
+---
+
+<div class="section-heading">
+  {eyebrow && <p class="eyebrow" id={id}>{eyebrow}</p>}
+  <h2>{title}</h2>
+  {text && <p class="section-heading-text muted">{text}</p>}
+</div>
+
+<style>
+  .section-heading {
+    max-width: 760px;
+    margin-bottom: 38px;
+  }
+
+  .section-heading-text {
+    font-size: 1.06rem;
+    margin: 0;
+  }
+</style>

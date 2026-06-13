@@ -1,0 +1,38 @@
+---
+interface Props {
+  label?: string;
+  code: string;
+}
+
+const { label, code } = Astro.props;
+---
+
+<div class="codeblock panel">
+  {label && <div class="codeblock-bar mono">{label}</div>}
+  <pre class="codeblock-pre"><code>{code}</code></pre>
+</div>
+
+<style>
+  .codeblock {
+    overflow: hidden;
+  }
+
+  .codeblock-bar {
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .codeblock-pre {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--muted-strong);
+    white-space: pre;
+  }
+</style>

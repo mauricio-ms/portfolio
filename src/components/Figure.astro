@@ -1,0 +1,39 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="figure">
+  <div class="figure-frame panel">
+    <img src={src} alt={alt} loading="lazy" />
+  </div>
+  {caption && <figcaption class="figure-caption muted mono">{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .figure-frame {
+    overflow: hidden;
+    padding: 10px;
+  }
+
+  .figure-frame img {
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  .figure-caption {
+    font-size: 0.82rem;
+    text-align: center;
+  }
+</style>

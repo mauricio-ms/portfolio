@@ -1,0 +1,136 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import { withBase } from "@/config/site";
+import type { Project } from "@/data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={project.title} description={project.tagline}>
+  <article class="case">
+    <header class="case-hero">
+      <div class="shell">
+        <a class="case-back mono" href={withBase("/#work")}>← all work</a>
+        <p class="eyebrow">{project.tags.join(" · ")}</p>
+        <h1>{project.title}</h1>
+        <p class="case-tagline">{project.tagline}</p>
+
+        <dl class="case-meta">
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              <ul class="chip-list">
+                {project.stack.map((tech) => <li class="chip">{tech}</li>)}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+
+        {
+          project.links.length > 0 && (
+            <div class="case-links">
+              {project.links.map((link) => (
+                <LinkButton
+                  href={link.href}
+                  label={link.label}
+                  external={true}
+                  variant={link.primary ? "primary" : "ghost"}
+                />
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="shell case-body">
+      <div class="prose narrow-prose">
+        <slot />
+      </div>
+    </div>
+
+    <div class="shell case-foot">
+      <a class="btn btn-ghost" href={withBase("/#work")}>← back to all work</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-hero {
+    padding: 56px 0 44px;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 18% -10%, rgba(43, 214, 106, 0.14), transparent 42%),
+      var(--bg-elev);
+  }
+
+  .case-back {
+    display: inline-block;
+    margin-bottom: 22px;
+    font-size: 0.86rem;
+    color: var(--muted-strong);
+    text-decoration: none;
+  }
+
+  .case-back:hover {
+    color: var(--green-bright);
+  }
+
+  .case-tagline {
+    max-width: 720px;
+    margin: 0;
+    color: var(--muted-strong);
+    font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  }
+
+  .case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 48px;
+    margin: 30px 0 0;
+  }
+
+  .case-meta dt {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    margin-bottom: 8px;
+  }
+
+  .case-meta dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.94rem;
+    color: var(--muted-strong);
+  }
+
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .case-body {
+    padding: 52px 0 24px;
+  }
+
+  .narrow-prose {
+    max-width: 760px;
+  }
+
+  .case-foot {
+    padding: 24px 0 80px;
+  }
+</style>

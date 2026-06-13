@@ -1,0 +1,66 @@
+---
+import type { Repo } from "@/data/repos";
+
+interface Props {
+  repo: Repo;
+}
+
+const { repo } = Astro.props;
+---
+
+<a class="repo-card panel" href={repo.url} target="_blank" rel="noreferrer noopener">
+  <div class="repo-head">
+    <span class="repo-name mono">{repo.name}</span>
+    {repo.stars > 0 && <span class="repo-stars mono">★ {repo.stars}</span>}
+  </div>
+  <p class="repo-desc muted">{repo.description}</p>
+  <span class="repo-lang mono">{repo.language}</span>
+</a>
+
+<style>
+  .repo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 150ms ease, border-color 150ms ease;
+  }
+
+  .repo-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+  }
+
+  .repo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .repo-name {
+    font-weight: 700;
+    color: var(--green-bright);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .repo-stars {
+    font-size: 0.8rem;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+
+  .repo-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    flex-grow: 1;
+  }
+
+  .repo-lang {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+</style>

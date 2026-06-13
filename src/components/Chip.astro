@@ -1,0 +1,11 @@
+---
+interface Props {
+  label: string;
+  as?: "span" | "li";
+}
+
+const { label, as = "span" } = Astro.props;
+const Tag = as;
+---
+
+<Tag class="chip">{label}</Tag>
