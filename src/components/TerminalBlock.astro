@@ -1,16 +1,16 @@
 ---
+// Option 2 — minimal titlebar: a thin bar carrying just the shell-location
+// label (no macOS traffic-light dots, no window buttons). Identity lives in the
+// titlebar, so the body uses a simple `$` prompt.
 interface Props {
   title?: string;
 }
 
-const { title = "maurício@portfolio: ~" } = Astro.props;
+const { title = "mauricio@portfolio: ~" } = Astro.props;
 ---
 
-<div class="terminal panel">
+<div class="terminal">
   <div class="terminal-bar">
-    <span class="dot dot-red" aria-hidden="true"></span>
-    <span class="dot dot-amber" aria-hidden="true"></span>
-    <span class="dot dot-green" aria-hidden="true"></span>
     <span class="terminal-title">{title}</span>
   </div>
   <div class="terminal-body">
@@ -21,47 +21,30 @@ const { title = "maurício@portfolio: ~" } = Astro.props;
 <style>
   .terminal {
     overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background:
+      linear-gradient(180deg, rgba(43, 214, 106, 0.03), transparent 70%),
+      var(--bg-panel);
     box-shadow:
       0 24px 70px rgba(0, 0, 0, 0.5),
       0 0 50px rgba(43, 214, 106, 0.07);
   }
 
   .terminal-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 16px;
+    padding: 10px 16px;
     border-bottom: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.02);
   }
 
-  .dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-  }
-
-  .dot-red {
-    background: #ff5f56;
-  }
-
-  .dot-amber {
-    background: #ffbd2e;
-  }
-
-  .dot-green {
-    background: #27c93f;
-  }
-
   .terminal-title {
-    margin-left: 8px;
     font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     color: var(--muted);
   }
 
   .terminal-body {
-    padding: 22px 22px 26px;
+    padding: 22px;
     font-family: var(--mono);
     font-size: clamp(0.86rem, 1.7vw, 1rem);
     line-height: 1.7;
