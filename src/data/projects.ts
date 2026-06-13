@@ -20,7 +20,7 @@ export const projects: Project[] = [
     slug: "easy-gym",
     title: "Easy Gym",
     tagline:
-      "A full-stack fitness product built solo, end-to-end — Android app, Spring Boot API, marketing site, and admin dashboard.",
+      "A full-stack fitness product built solo, end-to-end — Android app, Spring Boot API, and marketing site.",
     role: "Solo — product, backend, mobile, and infra",
     tags: ["Full-stack", "Backend", "Mobile"],
     stack: [
@@ -30,8 +30,7 @@ export const projects: Project[] = [
       "Spring Boot 4",
       "PostgreSQL",
       "Docker",
-      "Astro",
-      "React"
+      "Astro"
     ],
     links: [
       {
@@ -64,7 +63,7 @@ export const projects: Project[] = [
     tagline:
       "An end-to-end client platform for an accounting office — mobile app, backend, and infrastructure — with real-time messaging and document access, shipped to both app stores.",
     role: "Solo — mobile, backend, and infra",
-    tags: ["Mobile", "Full-stack"],
+    tags: ["Mobile", "Full-stack", "Backend"],
     stack: [
       "React Native",
       "Firebase Cloud Messaging",
@@ -101,6 +100,10 @@ export const projects: Project[] = [
       {
         label: "motor-imagery-deep-learning ★12",
         href: "https://github.com/mauricio-ms/motor-imagery-deep-learning"
+      },
+      {
+        label: "Thesis (UCS repository)",
+        href: "https://repositorio.ucs.br/items/b51021c7-feb3-48c2-841b-ec1254bd3976"
       }
     ]
   }

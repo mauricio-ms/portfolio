@@ -1,0 +1,50 @@
+---
+interface Props {
+  icon: string;
+  alt: string;
+  /** Short status line, e.g. "published · iOS & Android" (rendered uppercase). */
+  badge: string;
+}
+
+const { icon, alt, badge } = Astro.props;
+---
+
+<div class="app-hero">
+  <img class="app-icon" src={icon} alt={alt} width="72" height="72" />
+  <div>
+    <p class="app-avail mono accent">{badge}</p>
+    <p class="muted"><slot /></p>
+  </div>
+</div>
+
+<style>
+  .app-hero {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 0.5em;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-panel);
+  }
+
+  .app-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .app-avail {
+    margin: 0 0 4px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .app-hero p:last-child {
+    margin: 0;
+  }
+</style>

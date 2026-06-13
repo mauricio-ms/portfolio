@@ -1,15 +1,25 @@
 ---
+import { Code } from "astro:components";
+
 interface Props {
   label?: string;
   code: string;
+  /** A Shiki language id (e.g. "java"). Omit for an unhighlighted block. */
+  lang?: string;
 }
 
-const { label, code } = Astro.props;
+const { label, code, lang } = Astro.props;
 ---
 
 <div class="codeblock panel">
   {label && <div class="codeblock-bar mono">{label}</div>}
-  <pre class="codeblock-pre"><code>{code}</code></pre>
+  {
+    lang ? (
+      <Code code={code} lang={lang as any} theme="github-dark" />
+    ) : (
+      <pre class="codeblock-pre"><code>{code}</code></pre>
+    )
+  }
 </div>
 
 <style>
@@ -34,5 +44,20 @@ const { label, code } = Astro.props;
     line-height: 1.6;
     color: var(--muted-strong);
     white-space: pre;
+  }
+
+  /* Style the Shiki-generated <pre> so it sits on our panel background */
+  .codeblock :global(pre.astro-code) {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    background: transparent !important;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .codeblock :global(pre.astro-code),
+  .codeblock :global(pre.astro-code code) {
+    font-family: var(--mono);
   }
 </style>

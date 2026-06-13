@@ -45,7 +45,6 @@ export const skills: SkillGroup[] = [
       "Jetpack Compose (Android)",
       "React Native",
       "React",
-      "Astro",
       "TensorFlow / Keras"
     ]
   }

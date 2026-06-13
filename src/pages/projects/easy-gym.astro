@@ -1,6 +1,7 @@
 ---
 import CaseStudyLayout from "@/layouts/CaseStudyLayout.astro";
 import PhoneScreenshot from "@/components/PhoneScreenshot.astro";
+import PublishedBanner from "@/components/PublishedBanner.astro";
 import { getProject } from "@/data/projects";
 import { withBase } from "@/config/site";
 
@@ -9,13 +10,17 @@ const img = (file: string) => withBase(`/projects/easy-gym/${file}`);
 ---
 
 <CaseStudyLayout project={project}>
+  <PublishedBanner icon={img("icon.png")} alt="Easy Gym app icon" badge="published · Android">
+    Live on <a href={project.links[0].href} target="_blank" rel="noreferrer noopener">Google Play</a>.
+  </PublishedBanner>
+
   <h2>Overview</h2>
   <p>
     Easy Gym is a fitness app I conceived, designed, built, and published on Google Play — but the
     app is only the visible tip of it. Behind the scenes I built and operate the entire product as
-    a one-person team: a native Android client, a Spring Boot backend, a marketing site, and an
-    internal admin dashboard. It's the clearest single proof that I can own a product from the
-    database all the way to the store listing.
+    a one-person team: a native Android client, a Spring Boot backend, and a marketing site. It's
+    the clearest single proof that I can own a product from the database all the way to the store
+    listing.
   </p>
 
   <div class="shots">
@@ -30,7 +35,6 @@ const img = (file: string) => withBase(`/projects/easy-gym/${file}`);
     <li><strong>Android app</strong> — Kotlin, Jetpack Compose (Material 3), offline-first.</li>
     <li><strong>Backend API</strong> — Java 25, Spring Boot 4, Spring Modulith, JDBI, PostgreSQL, Dockerized and self-hosted on a VPS.</li>
     <li><strong>Marketing site</strong> — a static Astro site at <a href="https://easygym.fitness" target="_blank" rel="noreferrer noopener">easygym.fitness</a>.</li>
-    <li><strong>Admin dashboard</strong> — a React + Vite app for managing the exercise catalog and gym data.</li>
   </ul>
 
   <h2>Technical highlights</h2>

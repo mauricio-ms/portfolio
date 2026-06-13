@@ -8,10 +8,10 @@ const project = getProject("motor-imagery");
 const fig = (file: string) => withBase(`/projects/motor-imagery/${file}`);
 
 const results = [
-  { task: "Binary (left vs right fist)", dataset: "PhysioNet", acc: "82.11% ± 3.65", note: "On par with the best in the literature (82.43%)" },
-  { task: "4-class", dataset: "PhysioNet", acc: "66.11% ± 4.46", note: "+1.6% relative vs Wang et al. (2020)" },
-  { task: "Binary (left vs right hand)", dataset: "BCI Competition IV II-A", acc: "78.31% ± 5.49", note: "+15.86% relative vs best feature-engineering approach" },
-  { task: "Binary (left vs right hand)", dataset: "BCI Competition IV II-B", acc: "71.14% ± 5.63", note: "Subject-independent (leave-one-out)" }
+  { task: "Binary", classes: "left fist · right fist", dataset: "PhysioNet", acc: "82.11% ± 3.65", note: "On par with the best in the literature (82.43%)" },
+  { task: "4-class", classes: "eyes closed · left fist · right fist · feet", dataset: "PhysioNet", acc: "66.11% ± 4.46", note: "+1.6% relative vs Wang et al. (2020)" },
+  { task: "Binary", classes: "left hand · right hand", dataset: "BCI Competition IV II-A", acc: "78.31% ± 5.49", note: "+15.86% relative vs best feature-engineering approach" },
+  { task: "Binary", classes: "left hand · right hand", dataset: "BCI Competition IV II-B", acc: "71.14% ± 5.63", note: "Subject-independent (leave-one-out)" }
 ];
 ---
 
@@ -44,8 +44,8 @@ const results = [
 
   <Figure
     src={fig("eeg-representation.png")}
-    alt="Transforming raw multi-electrode EEG signals into a one-dimensional temporal representation"
-    caption="Reshaping raw multi-electrode EEG into a one-dimensional temporal representation — the input design at the core of the CNN-1D model (from the thesis)."
+    alt="Optimized neighborhood-preserving matrix representation of multi-electrode EEG signals"
+    caption="Figure 42 from the thesis — the optimized, neighborhood-preserving matrix representation of the raw EEG (fewer zero-padded values than the reference). Experiments showed this electrode neighborhood added no information, motivating the move to a purely 1-D input."
   />
 
   <h2>Results</h2>
@@ -59,7 +59,10 @@ const results = [
         {
           results.map((r) => (
             <tr>
-              <td>{r.task}</td>
+              <td>
+                <span class="task-type">{r.task}</span>
+                <span class="task-cls">{r.classes}</span>
+              </td>
               <td class="mono">{r.dataset}</td>
               <td class="mono acc">{r.acc}</td>
               <td class="muted">{r.note}</td>
@@ -116,5 +119,19 @@ const results = [
   .results .acc {
     color: var(--text);
     white-space: nowrap;
+  }
+
+  .results .task-type {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .results .task-cls {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
   }
 </style>
