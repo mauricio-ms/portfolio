@@ -1,0 +1,115 @@
+---
+import CaseStudyLayout from "@/layouts/CaseStudyLayout.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import { getProject } from "@/data/projects";
+
+const project = getProject("junit4to5-translator");
+
+const before = `import org.junit.Before;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class OrderTest {
+    @Before
+    public void setUp() { ... }
+
+    @Test(expected = IllegalStateException.class)
+    public void rejectsEmptyCart() {
+        new Order().checkout();
+    }
+}`;
+
+const after = `import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class OrderTest {
+    @BeforeEach
+    void setUp() { ... }
+
+    @Test
+    void rejectsEmptyCart() {
+        assertThrows(IllegalStateException.class,
+            () -> new Order().checkout());
+    }
+}`;
+---
+
+<CaseStudyLayout project={project}>
+  <h2>The problem</h2>
+  <p>
+    At Encora, a large legacy monolith carried a test suite written entirely in JUnit 4. Migrating
+    it to JUnit 5 by hand would have meant hundreds of hours of tedious, error-prone refactoring —
+    and many of the changes aren't simple find-and-replace. Renaming <code>@Before</code> to
+    <code>@BeforeEach</code> is easy; faithfully rewriting <code>@Test(expected = ...)</code> into
+    <code>assertThrows</code>, or rules into extensions, is a structural transformation that text
+    substitution gets wrong.
+  </p>
+
+  <h2>The approach: a real compiler front-end</h2>
+  <p>
+    I built an open-source <strong>source-to-source translator</strong> that treats the migration as
+    a compiler problem. It uses an <strong>ANTLR grammar for Java</strong> to parse each test file
+    into a parse tree, walks that tree to recognize JUnit 4 constructs, and rewrites them into their
+    JUnit 5 equivalents while preserving the surrounding code and formatting.
+  </p>
+
+  <div class="pipeline">
+    <span>Java source</span>
+    <span class="arrow">→</span>
+    <span>ANTLR lexer + parser</span>
+    <span class="arrow">→</span>
+    <span>tree-walk &amp; rewrite rules</span>
+    <span class="arrow">→</span>
+    <span>JUnit 5 source</span>
+  </div>
+
+  <h2>Before / after</h2>
+  <p>The transform handles the structural cases, not just the cosmetic ones:</p>
+  <div class="diff">
+    <CodeBlock label="JUnit 4" code={before} />
+    <CodeBlock label="JUnit 5" code={after} />
+  </div>
+
+  <h2>Why it matters</h2>
+  <ul>
+    <li>Parsing the real grammar makes the rewrites <strong>reliable</strong> where regex-based scripts break — expected exceptions, parameterized tests, rules, and static imports all transform correctly.</li>
+    <li>It runs across an entire codebase at once, turning a multi-week manual effort into a repeatable command.</li>
+    <li>It's the practical side of CS fundamentals I enjoy: grammars, parse trees, and AST rewriting applied to a concrete engineering cost.</li>
+  </ul>
+
+  <h2>Outcome</h2>
+  <p>
+    The translator eliminated hundreds of hours of manual refactoring on the migration, and is
+    available as open source on
+    <a href={project.links[0].href} target="_blank" rel="noreferrer noopener">GitHub</a>.
+  </p>
+</CaseStudyLayout>
+
+<style>
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin: 1.6em 0;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-panel);
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    color: var(--muted-strong);
+  }
+
+  .pipeline .arrow {
+    color: var(--green-bright);
+  }
+
+  .diff {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 1.4em 0;
+  }
+</style>

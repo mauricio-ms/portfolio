@@ -1,0 +1,343 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import TerminalBlock from "@/components/TerminalBlock.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import ExperienceItem from "@/components/ExperienceItem.astro";
+import RepoCard from "@/components/RepoCard.astro";
+import { siteConfig, withBase } from "@/config/site";
+import { projects } from "@/data/projects";
+import { experience } from "@/data/experience";
+import { skills } from "@/data/skills";
+import { repos, writing } from "@/data/repos";
+---
+
+<BaseLayout>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">portfolio</p>
+        <h1>{siteConfig.name}</h1>
+        <p class="hero-role mono">{siteConfig.role}</p>
+        <p class="hero-lead">
+          I design and build scalable microservices in Java &amp; Spring Boot on AWS — and I
+          ship whole products end-to-end, from backend and infrastructure to mobile.
+        </p>
+        <div class="hero-actions">
+          <LinkButton href={withBase("/#work")} label="view work" variant="primary" />
+          <LinkButton href={withBase(siteConfig.resumeUrl)} label="download CV" external={true} />
+        </div>
+      </div>
+
+      <div class="hero-terminal">
+        <TerminalBlock>
+          <p class="t-line"><span class="t-prompt">$</span> whoami</p>
+          <p class="t-out">maurício mussatto scopel — senior backend engineer</p>
+          <p class="t-line"><span class="t-prompt">$</span> cat stack.txt</p>
+          <p class="t-out">java · spring boot · aws · postgresql · 10+ yrs</p>
+          <p class="t-line"><span class="t-prompt">$</span> ls projects/</p>
+          <p class="t-out t-ls">
+            {
+              projects.map((p) => (
+                <a href={withBase(`/projects/${p.slug}`)}>{p.slug}/</a>
+              ))
+            }
+          </p>
+          <p class="t-line">
+            <span class="t-prompt">$</span> open resume.pdf <span class="t-cursor" aria-hidden="true"></span>
+          </p>
+        </TerminalBlock>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="shell">
+      <SectionHeading eyebrow="about" title="Backend depth, end-to-end range." />
+      <div class="about-body">
+        <p>
+          I'm a senior backend engineer with <strong>10+ years</strong> designing and building
+          scalable microservices in Java and Spring Boot. I specialize in cloud-native
+          architectures on AWS, event-driven systems, and high-traffic platforms — and I've
+          delivered end-to-end solutions, from system design to infrastructure, for international
+          companies across e-commerce, music, and sports.
+        </p>
+        <p class="muted">
+          I also build and ship whole products on my own. Two published mobile apps and an EEG
+          deep-learning thesis round out a backend core with real range — the kind of breadth that
+          comes from owning a product from the database to the app store.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section section-alt" id="skills">
+    <div class="shell">
+      <SectionHeading eyebrow="skills" title="Tech I work in." />
+      <div class="skills-grid">
+        {
+          skills.map((group) => (
+            <div class="skill-group">
+              <p class="skill-label mono">{group.label}</p>
+              <ul class="chip-list">
+                {group.items.map((item) => (
+                  <li class="chip">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="shell">
+      <SectionHeading
+        eyebrow="experience"
+        title="Where I've shipped."
+        text="A decade of backend work for remote, international teams — from credit pipelines to high-traffic search and payments."
+      />
+      <div class="exp-timeline">
+        {experience.map((job) => <ExperienceItem job={job} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section section-alt" id="work">
+    <div class="shell">
+      <SectionHeading
+        eyebrow="work"
+        title="Selected projects."
+        text="Four deep dives — a full-stack product, a compiler, a shipped client app, and a research thesis."
+      />
+      <div class="work-grid">
+        {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE ON GITHUB -->
+  <section class="section" id="more">
+    <div class="shell">
+      <SectionHeading
+        eyebrow="more"
+        title="More on GitHub."
+        text="A slice of the long tail — tooling, experiments, and study repos."
+      />
+      <div class="repo-grid">
+        {repos.map((repo) => <RepoCard repo={repo} />)}
+      </div>
+
+      <div class="writing panel">
+        <div>
+          <p class="writing-kicker mono accent">writing &amp; teaching</p>
+          <h3>{writing.name}</h3>
+          <p class="muted">{writing.description}</p>
+        </div>
+        <div class="writing-links">
+          <LinkButton href={writing.youtube} label="YouTube" external={true} />
+          <LinkButton href={writing.blog} label="Blog" external={true} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-alt" id="contact">
+    <div class="shell contact-wrap">
+      <SectionHeading
+        eyebrow="contact"
+        title="Let's talk."
+        text="Open to senior backend roles on remote, international teams. The fastest way to reach me is email."
+      />
+      <TerminalBlock title="contact — mauricio">
+        <p class="t-line"><span class="t-prompt">$</span> mail {siteConfig.email}</p>
+        <div class="contact-actions">
+          <LinkButton href={`mailto:${siteConfig.email}`} label="email me" variant="primary" />
+          <LinkButton href={siteConfig.social.github} label="GitHub" external={true} />
+          <LinkButton href={siteConfig.social.linkedin} label="LinkedIn" external={true} />
+          <LinkButton href={withBase(siteConfig.resumeUrl)} label="resume.pdf" external={true} />
+        </div>
+      </TerminalBlock>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---- hero ---- */
+  .hero {
+    padding: 64px 0 72px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 52px;
+    align-items: center;
+  }
+
+  .hero-copy h1 {
+    margin-bottom: 8px;
+  }
+
+  .hero-role {
+    margin: 0 0 20px;
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    color: var(--green-bright);
+  }
+
+  .hero-lead {
+    max-width: 540px;
+    margin: 0 0 28px;
+    color: var(--muted-strong);
+    font-size: 1.1rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  /* ---- terminal lines ---- */
+  .t-line {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .t-prompt {
+    color: var(--green-dim);
+    margin-right: 6px;
+  }
+
+  .t-out {
+    margin: 0 0 10px;
+    color: var(--muted);
+  }
+
+  .t-ls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+
+  .t-ls a {
+    color: var(--cyan);
+    text-decoration: none;
+  }
+
+  .t-ls a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .t-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1rem;
+    vertical-align: text-bottom;
+    background: var(--green);
+    animation: blink 1.1s steps(2, start) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* ---- about ---- */
+  .about-body {
+    max-width: 760px;
+    font-size: 1.1rem;
+  }
+
+  .about-body p {
+    margin: 0 0 16px;
+  }
+
+  /* ---- skills ---- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 26px 32px;
+  }
+
+  .skill-label {
+    margin: 0 0 12px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--green-bright);
+  }
+
+  /* ---- work + repos ---- */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .writing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 26px;
+    padding: 24px;
+  }
+
+  .writing-kicker {
+    margin: 0 0 6px;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .writing h3 {
+    margin: 0 0 4px;
+  }
+
+  .writing-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  /* ---- contact ---- */
+  .contact-wrap {
+    max-width: 760px;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .hero {
+      padding: 40px 0 56px;
+    }
+  }
+</style>

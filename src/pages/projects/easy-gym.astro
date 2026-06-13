@@ -1,0 +1,76 @@
+---
+import CaseStudyLayout from "@/layouts/CaseStudyLayout.astro";
+import PhoneScreenshot from "@/components/PhoneScreenshot.astro";
+import { getProject } from "@/data/projects";
+import { withBase } from "@/config/site";
+
+const project = getProject("easy-gym");
+const img = (file: string) => withBase(`/projects/easy-gym/${file}`);
+---
+
+<CaseStudyLayout project={project}>
+  <h2>Overview</h2>
+  <p>
+    Easy Gym is a fitness app I conceived, designed, built, and published on Google Play — but the
+    app is only the visible tip of it. Behind the scenes I built and operate the entire product as
+    a one-person team: a native Android client, a Spring Boot backend, a marketing site, and an
+    internal admin dashboard. It's the clearest single proof that I can own a product from the
+    database all the way to the store listing.
+  </p>
+
+  <div class="shots">
+    <PhoneScreenshot src={img("login.png")} alt="Easy Gym login screen" caption="Login" loading="eager" />
+    <PhoneScreenshot src={img("workouts.png")} alt="Easy Gym workouts list" caption="Workouts" />
+    <PhoneScreenshot src={img("workout-exercise.png")} alt="Easy Gym exercise with execution video" caption="Exercise + video" />
+    <PhoneScreenshot src={img("weight-history.png")} alt="Easy Gym weight history chart" caption="Progress history" />
+  </div>
+
+  <h2>What I built</h2>
+  <ul>
+    <li><strong>Android app</strong> — Kotlin, Jetpack Compose (Material 3), offline-first.</li>
+    <li><strong>Backend API</strong> — Java 25, Spring Boot 4, Spring Modulith, JDBI, PostgreSQL, Dockerized and self-hosted on a VPS.</li>
+    <li><strong>Marketing site</strong> — a static Astro site at <a href="https://easygym.fitness" target="_blank" rel="noreferrer noopener">easygym.fitness</a>.</li>
+    <li><strong>Admin dashboard</strong> — a React + Vite app for managing the exercise catalog and gym data.</li>
+  </ul>
+
+  <h2>Technical highlights</h2>
+  <h3>Offline-first mobile architecture</h3>
+  <p>
+    The app treats a local <strong>Room</strong> database as the single source of truth. The UI reads
+    only from the database via reactive <code>Flow</code> queries, so screens stay instant and fully
+    functional offline. A dedicated sync layer (Retrofit + WorkManager) pushes local changes and
+    pulls server updates in the background, with caching rules that fetch from the API only when the
+    local copy is missing or stale.
+  </p>
+
+  <h3>Modular backend</h3>
+  <p>
+    The API is organized with <strong>Spring Modulith</strong> to keep clear boundaries between
+    modules, uses <strong>JDBI</strong> over a PostgreSQL schema isolated from other apps sharing the
+    database, and runs from Docker on a VPS — with Flyway migrations and an OpenAPI/Swagger spec the
+    mobile client is built against.
+  </p>
+
+  <h3>End-to-end ownership</h3>
+  <p>
+    Beyond code, I handled the things that make a product real: the Play Store release pipeline,
+    signed release builds, store assets and screenshots, the domain and DNS, and the production
+    deployment. Shipping solo forced deliberate scope and architecture decisions at every layer.
+  </p>
+
+  <h2>Outcome</h2>
+  <p>
+    Easy Gym is <a href={project.links[0].href} target="_blank" rel="noreferrer noopener">live on Google Play</a>,
+    backed by a running API and a public marketing site — a complete, maintained product rather than a
+    prototype.
+  </p>
+</CaseStudyLayout>
+
+<style>
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    margin: 2em 0;
+  }
+</style>

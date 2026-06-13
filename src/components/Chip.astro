@@ -4,7 +4,7 @@ interface Props {
   as?: "span" | "li";
 }
 
-const { label, as = "span" } = Astro.props;
+const { label, as = "span" }: Props = Astro.props;
 const Tag = as;
 ---
 

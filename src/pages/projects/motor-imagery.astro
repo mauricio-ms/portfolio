@@ -1,0 +1,120 @@
+---
+import CaseStudyLayout from "@/layouts/CaseStudyLayout.astro";
+import Figure from "@/components/Figure.astro";
+import { getProject } from "@/data/projects";
+import { withBase } from "@/config/site";
+
+const project = getProject("motor-imagery");
+const fig = (file: string) => withBase(`/projects/motor-imagery/${file}`);
+
+const results = [
+  { task: "Binary (left vs right fist)", dataset: "PhysioNet", acc: "82.11% ± 3.65", note: "On par with the best in the literature (82.43%)" },
+  { task: "4-class", dataset: "PhysioNet", acc: "66.11% ± 4.46", note: "+1.6% relative vs Wang et al. (2020)" },
+  { task: "Binary (left vs right hand)", dataset: "BCI Competition IV II-A", acc: "78.31% ± 5.49", note: "+15.86% relative vs best feature-engineering approach" },
+  { task: "Binary (left vs right hand)", dataset: "BCI Competition IV II-B", acc: "71.14% ± 5.63", note: "Subject-independent (leave-one-out)" }
+];
+---
+
+<CaseStudyLayout project={project}>
+  <h2>Overview</h2>
+  <p>
+    My bachelor's thesis at the Universidade de Caxias do Sul tackled a Brain-Computer Interface (BCI)
+    problem: recognizing <strong>motor imagery</strong> — the intention of movement — from raw EEG
+    signals, in a way that generalizes <strong>across people</strong>. For users with severe paralysis,
+    such a system can drive assistive devices through thought alone, so the classifier at its core is
+    the hard, decisive component.
+  </p>
+
+  <h2>Approach</h2>
+  <p>
+    I started from a published <strong>CRNN</strong> baseline (Zhang et al., 2018) that used 2D
+    convolutions over the spatial layout of EEG electrodes followed by LSTM layers for temporal
+    features. Signals were normalized to reduce variability between subjects and sessions, targeting
+    a <strong>subject-independent</strong> model, and everything was evaluated on the public PhysioNet
+    dataset and two datasets from the IV BCI Competition.
+  </p>
+
+  <h2>Key contribution: a CNN-1D architecture</h2>
+  <p>Two experiments reshaped the model into something simpler and stronger:</p>
+  <ul>
+    <li><strong>Spatial information didn't help.</strong> Preserving electrode neighborhoods in a 2D input gave no measurable gain, so I dropped it and convolved over the temporal domain only.</li>
+    <li><strong>CNN beat LSTM for temporal features.</strong> With 3-second windows, temporal CNNs reached over 80% accuracy where the LSTM plateaued at 59–61% — so I replaced the recurrent layers entirely.</li>
+    <li><strong>Fewer parameters.</strong> Reduced feature maps and average pooling made the pure-CNN model lighter than the CRNN reference while performing as well or better.</li>
+  </ul>
+
+  <Figure
+    src={fig("architecture.png")}
+    alt="CNN-1D architecture for motor-imagery EEG classification"
+    caption="The proposed CNN-1D architecture (from the thesis)."
+  />
+
+  <h2>Results</h2>
+  <p>Subject-independent accuracy across datasets:</p>
+  <div class="table-wrap">
+    <table class="results">
+      <thead>
+        <tr><th>Task</th><th>Dataset</th><th>Accuracy</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        {
+          results.map((r) => (
+            <tr>
+              <td>{r.task}</td>
+              <td class="mono">{r.dataset}</td>
+              <td class="mono acc">{r.acc}</td>
+              <td class="muted">{r.note}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    A secondary finding: subjects who received <strong>feedback</strong> during EEG acquisition showed
+    an 11.19% relative accuracy improvement, suggesting feedback helps people modulate motor-imagery
+    signals more clearly.
+  </p>
+
+  <h2>Outcome</h2>
+  <p>
+    The work is open source and has become my most-starred research — the
+    <a href={project.links[0].href} target="_blank" rel="noreferrer noopener">motor-imagery</a>
+    and
+    <a href={project.links[1].href} target="_blank" rel="noreferrer noopener">motor-imagery-deep-learning</a>
+    repositories together carry 30+ GitHub stars from others working on the same problem.
+  </p>
+</CaseStudyLayout>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.4em 0;
+  }
+
+  .results {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .results th,
+  .results td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .results th {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--green-bright);
+  }
+
+  .results .acc {
+    color: var(--text);
+    white-space: nowrap;
+  }
+</style>

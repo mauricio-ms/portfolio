@@ -1,0 +1,104 @@
+---
+import CaseStudyLayout from "@/layouts/CaseStudyLayout.astro";
+import { getProject } from "@/data/projects";
+import { withBase } from "@/config/site";
+
+const project = getProject("confianca");
+// NOTE: real in-app screenshots to be dropped into public/projects/confianca/
+// (sourced from the App Store / Play listings). Until then this case study
+// leads with the app icon + store links rather than placeholder UI.
+const icon = withBase("/projects/confianca/icon.png");
+---
+
+<CaseStudyLayout project={project}>
+  <div class="app-hero">
+    <img class="app-icon" src={icon} alt="Confiança app icon" width="96" height="96" />
+    <div>
+      <p class="app-avail mono accent">published · iOS &amp; Android</p>
+      <p class="muted">
+        Live on both the
+        <a href={project.links[0].href} target="_blank" rel="noreferrer noopener">App Store</a>
+        and
+        <a href={project.links[1].href} target="_blank" rel="noreferrer noopener">Google Play</a>.
+      </p>
+    </div>
+  </div>
+
+  <h2>Overview</h2>
+  <p>
+    Confiança is the client-facing app of an accounting office, built to replace scattered email and
+    phone threads with a single channel between the firm and its clients. I delivered it end-to-end —
+    the mobile app, its backend integration, and the infrastructure — and shipped it to both the
+    Apple App Store and Google Play.
+  </p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Real-time messaging</strong> between the office and each client.</li>
+    <li><strong>Document access</strong> — clients receive and open fiscal/accounting documents directly in-app.</li>
+    <li><strong>Push notifications</strong> so clients are alerted the moment a message or document arrives.</li>
+  </ul>
+
+  <h2>Technical highlights</h2>
+  <h3>One codebase, both stores</h3>
+  <p>
+    The app is built in <strong>React Native</strong>, sharing a single codebase across iOS and
+    Android — including the platform-specific work of release builds, signing, and store submission
+    for each.
+  </p>
+
+  <h3>Real-time + push</h3>
+  <p>
+    Live messaging runs over a <strong>STOMP/WebSocket</strong> connection for instant delivery while
+    the app is open, with <strong>Firebase Cloud Messaging</strong> handling push notifications when
+    it isn't. Documents are fetched and rendered in-app with native document-picker and file-viewer
+    integrations.
+  </p>
+
+  <h3>End-to-end delivery</h3>
+  <p>
+    As with my other products, I owned the full stack here — from the backend the app talks to and the
+    infrastructure it runs on, through to the published listings on both stores and ongoing
+    maintenance across React Native upgrades.
+  </p>
+
+  <h2>Outcome</h2>
+  <p>
+    Confiança is a real, in-use product for an accounting office and its client base — a published,
+    maintained app on
+    <a href={project.links[0].href} target="_blank" rel="noreferrer noopener">iOS</a> and
+    <a href={project.links[1].href} target="_blank" rel="noreferrer noopener">Android</a>.
+  </p>
+</CaseStudyLayout>
+
+<style>
+  .app-hero {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 0.5em;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-panel);
+  }
+
+  .app-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .app-avail {
+    margin: 0 0 4px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .app-hero p:last-child {
+    margin: 0;
+  }
+</style>
