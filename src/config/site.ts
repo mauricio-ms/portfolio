@@ -25,7 +25,7 @@ export const siteConfig = {
   description:
     "Maurício Mussatto Scopel — Senior Backend Engineer (10+ yrs). Java, Spring Boot, AWS, event-driven microservices. End-to-end products: backend, mobile, and ML.",
   ogImage: "/og.png",
-  email: "ms.mauricio93@gmail.com",
+  email: "me@mauricioms.dev",
   resumeUrl: "/resume.pdf",
   social: {
     github: "https://github.com/mauricio-ms",
