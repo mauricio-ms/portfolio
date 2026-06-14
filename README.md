@@ -2,7 +2,7 @@
 
 Personal portfolio of [Maurício Mussatto Scopel](https://linkedin.com/in/mauriciolk), Senior Backend Engineer (Java · Spring Boot · AWS).
 
-🔗 **Live:** https://mauricio-ms.github.io/portfolio
+🔗 **Live:** https://mauricioms.dev
 
 A fast, static site with a terminal / dev-dark aesthetic. A scannable landing page (about, skills, experience timeline, projects) plus a dedicated case-study page for each flagship project:
 
@@ -21,7 +21,7 @@ A fast, static site with a terminal / dev-dark aesthetic. A scannable landing pa
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321/portfolio/  (served under the /portfolio base path)
+npm run dev       # http://localhost:4321/
 npm run build     # type-check (astro check) + build to dist/
 npm run preview   # serve the production build locally
 ```
@@ -45,7 +45,7 @@ Content is data-driven: most edits happen in `src/data/*.ts` and `src/config/sit
 
 ## Deployment
 
-Pushing to `master` builds and deploys via `.github/workflows/deploy.yml`. The site is served from the `/portfolio` base path, so internal links and assets are resolved through the `withBase()` helper.
+Pushing to `master` builds and deploys via `.github/workflows/deploy.yml` (GitHub Pages). The site serves from the custom domain root (`public/CNAME` → `mauricioms.dev`); internal links and assets are resolved through the `withBase()` helper.
 
 ## License
 

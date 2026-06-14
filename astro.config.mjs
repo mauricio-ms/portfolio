@@ -1,10 +1,9 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// Served from GitHub Pages at https://mauricio-ms.github.io/portfolio
+// Served from the custom domain root via GitHub Pages (CNAME: mauricioms.dev)
 export default defineConfig({
-  site: "https://mauricio-ms.github.io",
-  base: "/portfolio",
+  site: "https://mauricioms.dev",
   output: "static",
   integrations: [sitemap()]
 });

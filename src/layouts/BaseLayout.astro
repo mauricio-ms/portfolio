@@ -20,7 +20,7 @@ const pageTitle = title
   ? `${title} | ${siteConfig.shortName}`
   : `${siteConfig.shortName} — ${siteConfig.role}`;
 
-const origin = Astro.site ?? new URL("https://mauricio-ms.github.io");
+const origin = Astro.site ?? new URL("https://mauricioms.dev");
 const canonical = new URL(Astro.url.pathname, origin).toString();
 const ogImage = new URL(withBase(siteConfig.ogImage), origin).toString();
 ---

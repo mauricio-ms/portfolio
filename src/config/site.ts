@@ -21,7 +21,7 @@ export const siteConfig = {
   role: "Senior Backend Engineer",
   tagline: "Java · Spring Boot · AWS · 10+ years shipping scalable systems",
   location: "Caxias do Sul, Brazil · Remote",
-  siteUrl: "https://mauricio-ms.github.io/portfolio",
+  siteUrl: "https://mauricioms.dev",
   description:
     "Maurício Mussatto Scopel — Senior Backend Engineer (10+ yrs). Java, Spring Boot, AWS, event-driven microservices. End-to-end products: backend, mobile, and ML.",
   ogImage: "/og.png",

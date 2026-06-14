@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A personal portfolio site for Maurício Mussatto Scopel (Senior Backend Engineer). Static **Astro 5 + TypeScript** site, **vanilla CSS** (no UI framework), deployed to **GitHub Pages** at `https://mauricio-ms.github.io/portfolio`. Conventions mirror the sibling project at `~/development/projects/easy-gym/site`.
+A personal portfolio site for Maurício Mussatto Scopel (Senior Backend Engineer). Static **Astro 5 + TypeScript** site, **vanilla CSS** (no UI framework), deployed to **GitHub Pages** on the custom domain **`https://mauricioms.dev`** (the `mauricio-ms.github.io` user site serves a separate blog on `vidaem8bits.com`). Conventions mirror the sibling project at `~/development/projects/easy-gym/site`.
 
 ## Commands
 
 ```bash
 npm install
-npm run dev       # dev server → http://localhost:4321/portfolio/  (note the base path)
+npm run dev       # dev server → http://localhost:4321/
 npm run build     # astro check (type-check) THEN astro build → dist/
 npm run check     # type-check only (astro check)
 npm run preview   # serve the built dist/ exactly as production (verifies base path)
@@ -18,13 +18,13 @@ npm run preview   # serve the built dist/ exactly as production (verifies base p
 
 There is **no test framework** configured. `astro check` is the gate — `npm run build` fails on any type error, so keep it clean.
 
-## Critical: the GitHub Pages base path
+## Links & assets: use `withBase()`
 
-The site is served from a sub-path, so `astro.config.mjs` sets `base: "/portfolio"`. This is the #1 footgun:
+The site serves from the **domain root** (custom domain), so `astro.config.mjs` has no `base` (defaults to `/`).
 
-- **Every internal link and `public/` asset reference must go through `withBase()`** (exported from `src/config/site.ts`). A raw `href="/foo"` or `src="/img.png"` will 404 in production because it won't include `/portfolio`.
-- Astro auto-prefixes bundled CSS/JS, but **string paths you write yourself are not** — wrap them: `withBase("/resume.pdf")`, `withBase("/projects/easy-gym/login.png")`, `withBase("/#work")`.
-- After any change, verify with `npm run build && npm run preview`: the built HTML's internal `href`/`src` must all start with `/portfolio/`, and `http://localhost:4321/` (no base) should 404.
+- Internal links and `public/` asset references still go through **`withBase()`** (exported from `src/config/site.ts`). It currently just normalizes to a root-absolute path (e.g. `withBase("/resume.pdf")` → `/resume.pdf`), so it's effectively a no-op — but keep using it so the site stays portable if it ever moves back under a sub-path (`base`).
+- Examples: `withBase("/resume.pdf")`, `withBase("/projects/easy-gym/login.png")`, `withBase("/#work")`.
+- Verify with `npm run build && npm run preview`.
 
 ## Architecture
 
@@ -51,7 +51,7 @@ The site is served from a sub-path, so `astro.config.mjs` sets `base: "/portfoli
 
 ## Deployment
 
-Push to `master` triggers `.github/workflows/deploy.yml` (`withastro/action` build → `actions/deploy-pages`). A one-time repo setting is required: **Settings → Pages → Source = GitHub Actions**. `@astrojs/sitemap` generates `sitemap-index.xml` at build time.
+Push to `master` triggers `.github/workflows/deploy.yml` (`withastro/action` build → `actions/deploy-pages`). Pages is enabled with Source = GitHub Actions. The custom domain is set by `public/CNAME` (`mauricioms.dev`); DNS lives at the registrar (apex A/AAAA → GitHub IPs). `@astrojs/sitemap` generates `sitemap-index.xml` at build time.
 
 ## Assets
 

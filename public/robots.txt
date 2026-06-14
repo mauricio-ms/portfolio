@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mauricio-ms.github.io/portfolio/sitemap-index.xml
+Sitemap: https://mauricioms.dev/sitemap-index.xml
