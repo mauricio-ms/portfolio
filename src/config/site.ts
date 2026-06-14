@@ -17,7 +17,7 @@ export function withBase(path: string): string {
 export const siteConfig = {
   name: "Maurício Mussatto Scopel",
   shortName: "Maurício Scopel",
-  initials: "MS",
+  initials: "MMS",
   role: "Senior Backend Engineer",
   tagline: "Java · Spring Boot · AWS · 10+ years shipping scalable systems",
   location: "Caxias do Sul, Brazil · Remote",
